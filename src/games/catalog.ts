@@ -101,8 +101,8 @@ export const placeholderGames: GameDefinition[] = [
     category: 'party',
     name: { en: 'Sus Word', fr: 'Le Mot Louche' },
     pitch: {
-      en: 'Everyone gets the secret word… except the impostor. Talk, bluff, vote.',
-      fr: "Tout le monde a le mot secret… sauf l'imposteur. Parlez, bluffez, votez.",
+      en: 'Everyone gets the secret word... except the impostor. Talk, bluff, vote.',
+      fr: "Tout le monde a le mot secret... sauf l'imposteur. Parlez, bluffez, votez.",
     },
     players: { min: 4, max: 12 },
     modes: ['local', 'room'],
@@ -137,8 +137,8 @@ export const placeholderGames: GameDefinition[] = [
     category: 'party',
     name: { en: 'Hot Seat', fr: 'La Sellette' },
     pitch: {
-      en: 'One player in the hot seat, everyone else asks. Answer honestly… or take the dare.',
-      fr: 'Un joueur sur la sellette, les autres questionnent. Réponds franchement… ou relève le défi.',
+      en: 'One player in the hot seat, everyone else asks. Answer honestly... or take the dare.',
+      fr: 'Un joueur sur la sellette, les autres questionnent. Réponds franchement... ou relève le défi.',
     },
     players: { min: 3, max: 10 },
     modes: ['local'],

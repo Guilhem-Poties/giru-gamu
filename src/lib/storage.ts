@@ -1,6 +1,6 @@
 const PREFIX = 'giru.';
 
-/** Tiny JSON wrapper around localStorage that never throws (private mode, quota…). */
+/** Tiny JSON wrapper around localStorage that never throws (private mode, quota...). */
 export const storage = {
   get<T>(key: string, fallback: T): T {
     try {

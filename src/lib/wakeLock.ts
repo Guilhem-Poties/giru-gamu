@@ -11,7 +11,7 @@ export function useWakeLock(active: boolean): void {
         lock = await navigator.wakeLock.request('screen');
         if (cancelled) lock.release();
       } catch {
-        /* not allowed (battery saver, no gesture yet…) — fine */
+        /* not allowed (battery saver, no gesture yet...) — fine */
       }
     };
     const onVisible = () => document.visibilityState === 'visible' && request();
