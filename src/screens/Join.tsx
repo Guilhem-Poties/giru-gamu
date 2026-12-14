@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Home as HomeIcon, LogIn, RefreshCw, Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { PlayerSlots } from '../components/Avatar';
+import { CategoryTitle } from '../components/CategoryTitle';
 import { GamePicker } from '../components/GamePicker';
 import { ProfileForm, type Profile } from '../components/ProfileForm';
 import { CtaButton, Screen, SectionLabel, Spinner, TopBar } from '../components/ui';
@@ -129,14 +130,7 @@ function GuestRoom({ guest, onLeave }: { guest: RoomGuest; onLeave: () => void }
       <TopBar onBack={onLeave} title={<span className="code-chip">{room.code}</span>} />
       <div className="lobby__grid">
         <div className="lobby__main">
-          <motion.h1
-            className="category-title"
-            initial={{ rotate: -8, scale: 0.8 }}
-            animate={{ rotate: -3, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 14 }}
-          >
-            {t('guest.in')}
-          </motion.h1>
+          <CategoryTitle text={t('guest.in')} />
 
           <section className="lobby__players">
             <SectionLabel

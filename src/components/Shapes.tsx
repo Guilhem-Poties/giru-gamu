@@ -26,8 +26,9 @@ const BURST = burstPath(12, 49, 36);
 
 export type ShapeKind = 'flower' | 'burst' | 'pill' | 'squiggle' | 'dot';
 
-export function Shape({ kind, color, size = 120 }: { kind: ShapeKind; color: string; size?: number }) {
-  const common = { width: size, height: size, viewBox: '0 0 100 100', 'aria-hidden': true } as const;
+/** Fills its parent box unless a pixel `size` is given. */
+export function Shape({ kind, color, size }: { kind: ShapeKind; color: string; size?: number }) {
+  const common = { width: size ?? '100%', height: size ?? '100%', viewBox: '0 0 100 100', 'aria-hidden': true } as const;
   switch (kind) {
     case 'flower':
       return <svg {...common}><path d={FLOWER} fill={color} /></svg>;

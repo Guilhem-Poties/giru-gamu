@@ -1,5 +1,5 @@
-import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
+import { CategoryTitle } from '../components/CategoryTitle';
 import { GamePicker } from '../components/GamePicker';
 import { StartBar } from '../components/StartBar';
 import { Screen, TopBar } from '../components/ui';
@@ -39,14 +39,7 @@ export function SoloLobby() {
     <Screen accent={accent} className="lobby lobby--solo">
       <TopBar onBack={() => navigate('/')} />
       <div className="lobby__head">
-        <motion.h1
-          className="category-title"
-          initial={{ rotate: 8, scale: 0.8, opacity: 0 }}
-          animate={{ rotate: 2, scale: 1, opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 14 }}
-        >
-          {t('home.solo')}
-        </motion.h1>
+        <CategoryTitle text={t('home.solo')} tilt={2} />
         <p className="display-sub">{t('lobby.soloTitle')}</p>
       </div>
       <GamePicker games={games} selected={game} options={options} playerCount={1} showPlayers={false} onSelect={select} onOptionChange={setOption} />

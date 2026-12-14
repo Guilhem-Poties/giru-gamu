@@ -1,17 +1,24 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { useEffect } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 import { Brand } from '../components/Brand';
 import { Shape, type ShapeKind } from '../components/Shapes';
 import { useI18n } from '../lib/i18n';
 import { palette } from '../lib/palette';
 
-const SHAPES: { kind: ShapeKind; color: string; x: string; y: string; size: number; spin: number; delay: number }[] = [
-  { kind: 'flower', color: palette.red, x: '-34vw', y: '-24vh', size: 150, spin: 90, delay: 0 },
-  { kind: 'burst', color: palette.yellow, x: '30vw', y: '20vh', size: 170, spin: -120, delay: 0.08 },
-  { kind: 'pill', color: palette.periwinkle, x: '26vw', y: '-27vh', size: 130, spin: -40, delay: 0.16 },
-  { kind: 'squiggle', color: palette.red, x: '-28vw', y: '25vh', size: 120, spin: 30, delay: 0.24 },
-  { kind: 'dot', color: palette.periwinkle, x: '-8vw', y: '33vh', size: 46, spin: 0, delay: 0.3 },
-  { kind: 'dot', color: palette.yellow, x: '6vw', y: '-34vh', size: 34, spin: 0, delay: 0.36 },
+type Spot = { left?: string; right?: string; top?: string; bottom?: string };
+
+/**
+ * Final resting spots are anchored inside the screen (edge offsets, with the
+ * shape's own size capped at 28vw), so nothing pokes out past the sides. Each
+ * shape flies out from the middle (`from`) to its spot.
+ */
+const SHAPES: { kind: ShapeKind; color: string; spot: Spot; size: number; from: [string, string]; spin: number; delay: number }[] = [
+  { kind: 'flower', color: palette.red, spot: { left: '7%', top: '11%' }, size: 140, from: ['30vw', '25vh'], spin: 90, delay: 0 },
+  { kind: 'pill', color: palette.periwinkle, spot: { right: '5%', top: '15%' }, size: 120, from: ['-30vw', '22vh'], spin: -40, delay: 0.16 },
+  { kind: 'burst', color: palette.yellow, spot: { right: '7%', bottom: '16%' }, size: 150, from: ['-30vw', '-22vh'], spin: -120, delay: 0.08 },
+  { kind: 'squiggle', color: palette.red, spot: { left: '5%', bottom: '20%' }, size: 110, from: ['30vw', '-25vh'], spin: 30, delay: 0.24 },
+  { kind: 'dot', color: palette.periwinkle, spot: { left: '36%', bottom: '9%' }, size: 44, from: ['10vw', '-35vh'], spin: 0, delay: 0.3 },
+  { kind: 'dot', color: palette.yellow, spot: { left: '52%', top: '6%' }, size: 32, from: ['-2vw', '38vh'], spin: 0, delay: 0.36 },
 ];
 
 /** Animated opening: shapes pop, ギール ゲーム drops in, then it morphs into the home title. */
@@ -39,12 +46,20 @@ export function Intro({ onDone }: { onDone: () => void }) {
           <motion.div
             key={i}
             className="intro__shape"
-            initial={{ x: '0vw', y: '0vh', scale: 0, rotate: 0 }}
-            animate={{ x: s.x, y: s.y, scale: [0, 1.25, 1], rotate: s.spin }}
-            transition={{ duration: 0.9, delay: s.delay, ease: [0.2, 0.9, 0.3, 1.2] }}
+            style={{ ...s.spot, '--shape-size': `${s.size}px` } as CSSProperties}
+            initial={{ x: s.from[0], y: s.from[1], scale: 0, rotate: 0 }}
+            animate={{ x: '0vw', y: '0vh', scale: [0, 1.12, 1], rotate: s.spin }}
+            // Position eases out without overshoot (so it never passes the edge);
+            // only the scale pops.
+            transition={{
+              x: { duration: 0.8, delay: s.delay, ease: [0.16, 1, 0.3, 1] },
+              y: { duration: 0.8, delay: s.delay, ease: [0.16, 1, 0.3, 1] },
+              scale: { duration: 0.8, delay: s.delay, times: [0, 0.6, 1] },
+              rotate: { duration: 0.9, delay: s.delay, ease: 'easeOut' },
+            }}
           >
-            <motion.div animate={{ rotate: [0, s.spin / 3, 0], y: [0, -10, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}>
-              <Shape kind={s.kind} color={s.color} size={s.size} />
+            <motion.div animate={{ rotate: [0, s.spin / 3, 0], scale: [1, 0.94, 1] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}>
+              <Shape kind={s.kind} color={s.color} />
             </motion.div>
           </motion.div>
         ))}

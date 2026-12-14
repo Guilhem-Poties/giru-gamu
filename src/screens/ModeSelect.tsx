@@ -1,5 +1,5 @@
 import { Smartphone, Users, Wifi } from 'lucide-react';
-import { motion } from 'motion/react';
+import { CategoryTitle } from '../components/CategoryTitle';
 import { TiltCard } from '../components/TiltCard';
 import { Screen, TopBar } from '../components/ui';
 import { useI18n } from '../lib/i18n';
@@ -15,14 +15,7 @@ export function ModeSelect({ category }: { category: Exclude<Category, 'solo'> }
     <Screen accent={color} className="mode">
       <TopBar onBack={() => navigate('/')} />
       <div className="mode__head">
-        <motion.h1
-          className="category-title"
-          initial={{ rotate: -8, scale: 0.8, opacity: 0 }}
-          animate={{ rotate: -3, scale: 1, opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 14 }}
-        >
-          {t(category === 'party' ? 'home.party' : 'home.board')}
-        </motion.h1>
+        <CategoryTitle text={t(category === 'party' ? 'home.party' : 'home.board')} />
         <p className="display-sub">{t('mode.title')}</p>
       </div>
       <nav className="mode__cards">
