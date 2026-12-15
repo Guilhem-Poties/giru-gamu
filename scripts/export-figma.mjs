@@ -62,7 +62,7 @@ const base = `http://127.0.0.1:${VITE_PORT}/`;
 const browser = await chromium.launch();
 const pages = []; // { file, title, size }
 const assetFiles = new Map(); // absolute url -> local name
-let stylesheet = null;
+const cssRules = new Set(); // every rule seen on any page, in order (games load their own CSS)
 
 async function context(size) {
   const ctx = await browser.newContext({ viewport: SIZES[size], deviceScaleFactor: 1, reducedMotion: 'no-preference' });
@@ -99,14 +99,15 @@ async function capture(page, name, title, size) {
     const body = document.body.cloneNode(true);
     body.querySelectorAll('script, noscript, vite-error-overlay').forEach((n) => n.remove());
     return {
-      css: css.join('\n'),
+      css,
       body: body.innerHTML,
       htmlLang: document.documentElement.lang,
       height: document.documentElement.scrollHeight,
     };
   });
 
-  if (!stylesheet) stylesheet = await localizeAssets(snap.css, page);
+  for (const rule of snap.css) cssRules.add(rule);
+  await localizeAssets(snap.css.join('\n'), page);
 
   const { width } = SIZES[size] ?? { width: page.viewportSize().width };
   const file = `${name}.html`;
@@ -134,6 +135,7 @@ ${snap.body}
 async function localizeAssets(css, page) {
   const urls = [...new Set([...css.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map((m) => m[1]))].filter((u) => !u.startsWith('data:'));
   for (const u of urls) {
+    if (assetFiles.has(u)) continue;
     const abs = new URL(u, base).href;
     const local = path.basename(new URL(abs).pathname).replace(/[^\w.-]/g, '_');
     const res = await page.request.get(abs);
@@ -141,6 +143,9 @@ async function localizeAssets(css, page) {
     await writeFile(path.join(out, 'assets', local), await res.body());
     assetFiles.set(u, local);
   }
+}
+
+function rewriteUrls(css) {
   return css.replace(/url\(["']?([^"')]+)["']?\)/g, (m, u) => (assetFiles.has(u) ? `url("${assetFiles.get(u)}")` : m));
 }
 
@@ -269,7 +274,7 @@ for (const [size, viewport] of [['desktop', { width: 1200, height: 900 }], ['mob
   await ctx.close();
 }
 
-await writeFile(path.join(out, 'assets', 'styles.css'), stylesheet);
+await writeFile(path.join(out, 'assets', 'styles.css'), rewriteUrls([...cssRules].join('\n')));
 
 /* ------------------------------------------------------------ gallery */
 
