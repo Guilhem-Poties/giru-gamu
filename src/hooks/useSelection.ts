@@ -8,17 +8,24 @@ interface Saved {
   options: OptionValues;
 }
 
+function load(storageKey: string, games: GameDefinition[]): Saved & { key: string } {
+  const saved = storage.get<Saved>(`selection.${storageKey}`, { gameId: null, options: {} });
+  const game = games.find((g) => g.id === saved.gameId);
+  return game
+    ? { key: storageKey, gameId: game.id, options: { ...defaultOptions(game), ...saved.options } }
+    : { key: storageKey, gameId: null, options: {} };
+}
+
 /** Selected game + options for one-phone and solo lobbies, remembered per lobby. */
 export function useSelection(storageKey: string, games: GameDefinition[]) {
-  const [state, setState] = useState<Saved>(() => {
-    const saved = storage.get<Saved>(`selection.${storageKey}`, { gameId: null, options: {} });
-    const game = games.find((g) => g.id === saved.gameId);
-    return game ? { gameId: game.id, options: { ...defaultOptions(game), ...saved.options } } : { gameId: null, options: {} };
-  });
+  const [stored, setState] = useState(() => load(storageKey, games));
+  // A different lobby (e.g. party → board in the same screen): load its own selection.
+  const state = stored.key === storageKey ? stored : load(storageKey, games);
+  if (state !== stored) setState(state);
 
   const save = (next: Saved) => {
-    storage.set(`selection.${storageKey}`, next);
-    return next;
+    storage.set(`selection.${storageKey}`, { gameId: next.gameId, options: next.options });
+    return { ...next, key: storageKey };
   };
 
   const select = useCallback(

@@ -38,8 +38,9 @@ export function App() {
 
   // Keyed by section, so a lobby keeps its state (and its room) while its
   // internal URL changes, e.g. /join → /join/ABCD.
-  // Same for the host's room when it switches between party and board games.
-  const key = first === 'join' ? 'join' : second === 'room' ? 'room' : path;
+  // Same for the room and single-phone lobbies when they switch between party
+  // and board games.
+  const key = first === 'join' ? 'join' : second === 'room' || second === 'local' ? second : path;
 
   return (
     <LayoutGroup>

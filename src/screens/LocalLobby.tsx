@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Avatar } from '../components/Avatar';
+import { CategorySwitch } from '../components/CategorySwitch';
 import { GamePicker } from '../components/GamePicker';
 import { StartBar } from '../components/StartBar';
 import { Screen, TopBar } from '../components/ui';
@@ -68,6 +69,7 @@ export function LocalLobby({ category }: { category: Exclude<Category, 'solo'> }
           <NameList players={players} onChange={setPlayers} />
         </div>
         <div className="lobby__main">
+          <CategorySwitch value={category} onChange={(next) => navigate(`/${next}/local`, { replace: true })} />
           <GamePicker
             games={games}
             selected={game}
