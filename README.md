@@ -46,12 +46,32 @@ The host's device is the server; there is no backend.
   A guest that goes quiet for 13 s shows as offline.
 - **The host must keep the page open**: the app asks before closing and keeps
   the screen awake where the browser allows it.
-- Connection setup uses the free public PeerJS server (`0.peerjs.com`) and PeerJS's
-  default STUN/TURN servers. To use your own server, copy `.env.example` to
+- Connection setup uses the free public PeerJS server (`0.peerjs.com`) and, unless
+  Metered is configured (below), PeerJS's default STUN/TURN servers. To use your own server, copy `.env.example` to
   `.env.local` and set `VITE_PEER_*`; `npm run peer-server` starts one locally
   on port 9000.
 - When testing on phones, open the app by your computer's LAN IP or a deployed
   URL, not `localhost`, because the QR code points to the address the host opened.
+
+### Relay for mobile networks (Metered TURN)
+
+Phones on 4G/5G often can't connect directly to each other. A TURN relay passes
+the traffic through instead. The app uses [Metered](https://www.metered.ca/)'s free plan
+(20 GB/month, no credit card); a party game uses only a few MB per evening.
+
+1. Create a free account at metered.ca and create an app. Its name is the part
+   before `.metered.live` in your dashboard URL.
+2. In the dashboard's TURN server section, add a credential and copy its **API key**.
+   This key only hands out short-lived relay passwords and is designed to be
+   used in the browser.
+3. In your Vercel project, open **Settings → Environment Variables** and add
+   `VITE_METERED_APP` and `VITE_METERED_API_KEY`. Locally, put them in `.env.local`.
+4. Redeploy: Vite reads these values at build time.
+
+At start the app fetches the relay credentials (4 s timeout) and gives them to
+PeerJS. With the variables unset, or if Metered doesn't answer, it uses
+PeerJS's default servers as before. To check it: host on Wi-Fi, join from a
+phone on mobile data.
 
 ## Adding a game
 

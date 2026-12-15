@@ -13,6 +13,7 @@ import { useI18n, type MessageKey } from '../lib/i18n';
 import { CATEGORY_COLOR } from '../lib/palette';
 import { navigate } from '../lib/router';
 import { RoomGuest } from '../net/guest';
+import { loadIceServers } from '../net/protocol';
 import { GameStage } from './GameStage';
 
 /** `#/join` or `#/join/ABCD` (from the QR code): pick a name, then wait in the room. */
@@ -20,6 +21,9 @@ export function Join({ initialCode }: { initialCode?: string }) {
   const { t } = useI18n();
   const [session, setSession] = useState<{ profile: Profile; code: string; attempt: number } | null>(null);
   const [guest, setGuest] = useState<RoomGuest | null>(null);
+
+  // Warm up the TURN credentials while the guest types their name.
+  useEffect(() => void loadIceServers(), []);
 
   useEffect(() => {
     if (!session) return;

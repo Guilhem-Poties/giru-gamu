@@ -14,7 +14,7 @@ import { CATEGORY_COLOR } from '../lib/palette';
 import { navigate } from '../lib/router';
 import { useWakeLock } from '../lib/wakeLock';
 import { RoomHost } from '../net/host';
-import { MAX_ROOM_PLAYERS } from '../net/protocol';
+import { MAX_ROOM_PLAYERS, loadIceServers } from '../net/protocol';
 import { GameStage } from './GameStage';
 
 const DEFAULT_SLOTS = 8;
@@ -31,6 +31,9 @@ export function HostLobby({ category }: { category: Exclude<Category, 'solo'> })
   const accent = CATEGORY_COLOR[category];
   const [profile, setProfile] = useState<Profile | null>(null);
   const [host, setHost] = useState<RoomHost | null>(null);
+
+  // Warm up the TURN credentials while the host types their name.
+  useEffect(() => void loadIceServers(), []);
 
   useEffect(() => {
     if (!profile) return;

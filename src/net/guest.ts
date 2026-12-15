@@ -40,13 +40,15 @@ export class RoomGuest {
     return this.profile.id;
   }
 
-  connect(): void {
+  async connect(): Promise<void> {
     this.closed = false;
     this.setStatus('connecting');
-    const peer = new Peer(peerOptions());
-    this.peer = peer;
-
     this.timeout = window.setTimeout(() => this.fail('timeout'), CONNECT_TIMEOUT_MS);
+
+    const options = await peerOptions();
+    if (this.closed) return; // left while fetching relay credentials
+    const peer = new Peer(options);
+    this.peer = peer;
 
     peer.on('open', () => {
       const conn = peer.connect(peerIdFor(this.code), { reliable: true, serialization: 'json' });

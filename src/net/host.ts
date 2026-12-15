@@ -51,10 +51,12 @@ export class RoomHost {
 
   /* ---------------------------------------------------------- lifecycle */
 
-  open(): void {
+  async open(): Promise<void> {
     this.destroyed = false;
     this.setStatus('opening');
-    const peer = new Peer(peerIdFor(this.room.code), peerOptions());
+    const options = await peerOptions();
+    if (this.destroyed) return;
+    const peer = new Peer(peerIdFor(this.room.code), options);
     this.peer = peer;
 
     const stale = () => this.destroyed || this.peer !== peer;
