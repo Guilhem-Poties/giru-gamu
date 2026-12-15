@@ -162,7 +162,6 @@ function HostRoom({ host }: { host: RoomHost }) {
         </aside>
 
         <div className="lobby__main">
-          <CategorySwitch value={category} onChange={switchCategory} />
           <section className="lobby__players">
             <SectionLabel
               end={
@@ -180,6 +179,7 @@ function HostRoom({ host }: { host: RoomHost }) {
           </section>
 
           <GamePicker
+            titleEnd={<CategorySwitch value={category} onChange={switchCategory} />}
             games={games}
             selected={game}
             options={room.options}

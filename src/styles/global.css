@@ -277,6 +277,7 @@ p {
 
 .section-label {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
@@ -967,11 +968,34 @@ p {
   text-align: center;
 }
 
-/* Party / Board switch in the host's room */
+/* "Switch to board games": small text link in the lobbies */
 .category-switch {
-  width: 100%;
-  max-width: 460px;
-  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -6px -4px;
+  padding: 6px 4px;
+  font-family: var(--font-fun);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-align: right;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--target) 60%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 0.15s;
+}
+.category-switch svg {
+  color: var(--target);
+}
+@media (hover: hover) {
+  .category-switch:hover {
+    color: var(--target);
+  }
+}
+.category-switch:active {
+  color: var(--target);
 }
 
 .guest-heading {
@@ -1012,13 +1036,6 @@ p {
   /* Like the reference: games row, then players, then the chosen game's options. */
   .lobby--room .game-picker {
     display: contents;
-  }
-  .lobby--room .category-switch {
-    order: -4;
-    align-self: flex-start;
-  }
-  .lobby--local .category-switch {
-    align-self: flex-start;
   }
   .lobby--room .game-picker > .section-label {
     order: -3;

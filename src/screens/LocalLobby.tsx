@@ -69,8 +69,8 @@ export function LocalLobby({ category }: { category: Exclude<Category, 'solo'> }
           <NameList players={players} onChange={setPlayers} />
         </div>
         <div className="lobby__main">
-          <CategorySwitch value={category} onChange={(next) => navigate(`/${next}/local`, { replace: true })} />
           <GamePicker
+            titleEnd={<CategorySwitch value={category} onChange={(next) => navigate(`/${next}/local`, { replace: true })} />}
             games={games}
             selected={game}
             options={options}

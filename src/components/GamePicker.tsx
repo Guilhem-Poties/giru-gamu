@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Users } from 'lucide-react';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { useI18n } from '../lib/i18n';
 import { fitsPlayerCount, playerRange } from '../games/registry';
 import type { GameDefinition, OptionValue, OptionValues } from '../games/types';
@@ -18,6 +18,7 @@ export function GamePicker({
   readOnly,
   showPlayers = true,
   title,
+  titleEnd,
 }: {
   games: GameDefinition[];
   selected: GameDefinition | undefined;
@@ -28,11 +29,13 @@ export function GamePicker({
   readOnly?: boolean;
   showPlayers?: boolean;
   title?: string;
+  /** Shown at the end of the "Choose a game" line, e.g. the category switch. */
+  titleEnd?: ReactNode;
 }) {
   const { t } = useI18n();
   return (
     <section className="game-picker">
-      <SectionLabel>{title ?? t('lobby.chooseGame')}</SectionLabel>
+      <SectionLabel end={titleEnd}>{title ?? t('lobby.chooseGame')}</SectionLabel>
       {!readOnly && (
         <GameRow games={games} selectedId={selected?.id} playerCount={playerCount} showPlayers={showPlayers} onSelect={onSelect} />
       )}
