@@ -967,6 +967,27 @@ p {
   text-align: center;
 }
 
+/* Party / Board switch in the host's room */
+.category-switch {
+  width: 100%;
+  max-width: 460px;
+  align-self: center;
+}
+
+.guest-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+.guest-heading__category {
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: var(--accent);
+  transition: color 0.3s;
+}
+
 /* Wide: Jhamela-style two columns (laptop / TV). */
 @media (min-width: 960px) {
   .lobby {
@@ -991,6 +1012,10 @@ p {
   /* Like the reference: games row, then players, then the chosen game's options. */
   .lobby--room .game-picker {
     display: contents;
+  }
+  .lobby--room .category-switch {
+    order: -4;
+    align-self: flex-start;
   }
   .lobby--room .game-picker > .section-label {
     order: -3;

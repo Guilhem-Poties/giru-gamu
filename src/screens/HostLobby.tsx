@@ -1,6 +1,7 @@
 import { Lock, LockOpen, Radio, RefreshCw, UserX } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Avatar, PlayerSlots, type SlotPlayer } from '../components/Avatar';
+import { CategorySwitch, type RoomCategory } from '../components/CategorySwitch';
 import { GamePicker } from '../components/GamePicker';
 import { ProfileForm, type Profile } from '../components/ProfileForm';
 import { RoomCodeCard } from '../components/RoomCodeCard';
@@ -31,20 +32,23 @@ export function HostLobby({ category }: { category: Exclude<Category, 'solo'> })
   const accent = CATEGORY_COLOR[category];
   const [profile, setProfile] = useState<Profile | null>(null);
   const [host, setHost] = useState<RoomHost | null>(null);
+  // The room is opened with the category from the URL; switching it later
+  // (CategorySwitch) changes the room state and the URL, not the room itself.
+  const [initialCategory] = useState(category);
 
   // Warm up the TURN credentials while the host types their name.
   useEffect(() => void loadIceServers(), []);
 
   useEffect(() => {
     if (!profile) return;
-    const h = new RoomHost(category, profile);
+    const h = new RoomHost(initialCategory, profile);
     h.open();
     setHost(h);
     return () => {
       h.destroy();
       setHost(null);
     };
-  }, [profile, category]);
+  }, [profile, initialCategory]);
 
   useExternal(host);
   useWakeLock(!!host);
@@ -74,12 +78,14 @@ export function HostLobby({ category }: { category: Exclude<Category, 'solo'> })
     );
   }
 
-  return <HostRoom host={host} accent={accent} category={category} />;
+  return <HostRoom host={host} />;
 }
 
-function HostRoom({ host, accent, category }: { host: RoomHost; accent: string; category: Exclude<Category, 'solo'> }) {
+function HostRoom({ host }: { host: RoomHost }) {
   const { t, lang } = useI18n();
   const { room, status } = host;
+  const category = room.category as RoomCategory;
+  const accent = CATEGORY_COLOR[category];
   const games = useMemo(() => gamesFor(category, 'room'), [category]);
   const game = getGame(room.gameId);
   const [kickTarget, setKickTarget] = useState<SlotPlayer | null>(null);
@@ -123,6 +129,10 @@ function HostRoom({ host, accent, category }: { host: RoomHost; accent: string; 
     />
   );
   const start = () => host.update({ phase: 'playing' });
+  const switchCategory = (next: RoomCategory) => {
+    host.update({ category: next, gameId: null, options: {} });
+    navigate(`/${next}/room`, { replace: true });
+  };
 
   return (
     <Screen accent={accent} className="lobby lobby--room">
@@ -152,6 +162,7 @@ function HostRoom({ host, accent, category }: { host: RoomHost; accent: string; 
         </aside>
 
         <div className="lobby__main">
+          <CategorySwitch value={category} onChange={switchCategory} />
           <section className="lobby__players">
             <SectionLabel
               end={

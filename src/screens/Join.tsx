@@ -134,7 +134,10 @@ function GuestRoom({ guest, onLeave }: { guest: RoomGuest; onLeave: () => void }
       <TopBar onBack={onLeave} title={<span className="code-chip">{room.code}</span>} />
       <div className="lobby__grid">
         <div className="lobby__main">
-          <CategoryTitle text={t('guest.in')} />
+          <div className="guest-heading">
+            <CategoryTitle text={t('guest.in')} />
+            <p className="guest-heading__category">{t(room.category === 'board' ? 'home.board' : 'home.party')}</p>
+          </div>
 
           <section className="lobby__players">
             <SectionLabel

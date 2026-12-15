@@ -70,6 +70,7 @@ const en = {
   'guest.err.timeout': 'The room is not answering.',
 
   'lobby.players': 'Players',
+  'lobby.gameType': 'Type of games',
   'lobby.whosPlaying': "Who's playing?",
   'lobby.addHint': 'Type a name, hit enter for the next one.',
   'lobby.chooseGame': 'Choose a game',
@@ -161,6 +162,7 @@ const fr: Record<MessageKey, string> = {
   'guest.err.timeout': 'La salle ne répond pas.',
 
   'lobby.players': 'Joueurs',
+  'lobby.gameType': 'Type de jeux',
   'lobby.whosPlaying': 'Qui joue ?',
   'lobby.addHint': 'Tape un prénom, puis Entrée pour le suivant.',
   'lobby.chooseGame': 'Choisis un jeu',
