@@ -1,0 +1,494 @@
+/* Sus Word. Uses the vault's tokens (global.css); --game-color is the game's purple. */
+
+.sw {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sw .topbar {
+  align-self: stretch;
+}
+.sw--loading {
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.sw-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sw-round {
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 1.125rem;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--game-color);
+}
+
+.sw-counts {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.sw-counts svg {
+  color: var(--game-color);
+}
+
+.sw-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.sw-note {
+  text-align: center;
+  font-family: var(--font-fun);
+  font-weight: 700;
+  color: var(--game-color);
+}
+
+.sw-progress {
+  font-family: var(--font-fun);
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.sw-waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  font-family: var(--font-fun);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.sw-footer {
+  margin-top: auto;
+}
+.sw-footer__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---- Secret card ---- */
+.sw-card {
+  width: 100%;
+  min-height: 220px;
+  perspective: 800px;
+  border-radius: var(--radius-lg);
+}
+.sw-card__face {
+  width: 100%;
+  min-height: 220px;
+  padding: 26px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: var(--radius-lg);
+  background: var(--game-color);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--game-color) 45%, #000);
+}
+.sw-card.is-white .sw-card__face:not(.sw-card__face--back) {
+  background: #ffffff;
+  box-shadow: 0 8px 0 #9a9a9a;
+}
+.sw-card__face--back {
+  background: var(--surface);
+  color: var(--game-color);
+  box-shadow: 0 8px 0 #000;
+  background-image: repeating-linear-gradient(45deg, transparent 0 14px, rgb(255 255 255 / 0.03) 14px 28px);
+}
+.sw-card__label {
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.sw-card__word {
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: clamp(2.25rem, 11vw, 3.25rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.sw-card__word--small {
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
+}
+.sw-card__hint {
+  max-width: 34ch;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+.sw-card__tap {
+  margin-top: 6px;
+  font-family: var(--font-fun);
+  font-weight: 700;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+.sw-card__face--back .sw-card__tap {
+  color: var(--text);
+}
+
+/* ---- Pass the phone ---- */
+.sw-pass {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding-bottom: 6vh;
+}
+
+/* ---- Speaking order ---- */
+.sw-order {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sw-order li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+.sw-order__n {
+  width: 32px;
+  flex: none;
+  text-align: center;
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--game-color);
+}
+.sw-order__name {
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+/* ---- Player grid ---- */
+.sw-seats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 14px 8px;
+}
+.sw-seat {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 4px 10px;
+  border-radius: var(--radius-md);
+  border: 3px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+}
+.sw-seat:not(:disabled):hover {
+  background: var(--surface-2);
+}
+.sw-seat.is-selected {
+  background: var(--surface);
+  border-color: var(--game-color);
+}
+.sw-seat:disabled {
+  opacity: 1;
+}
+.sw-seats li:has(.sw-seat:disabled) .sw-seat__avatar {
+  opacity: 0.85;
+}
+.sw-seat__avatar {
+  position: relative;
+  display: inline-block;
+}
+.sw-seat__mark {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  background: var(--game-color);
+  color: var(--ink);
+}
+.sw-seat__name {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.sw-seat__name em {
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ---- Votes ---- */
+.sw-voted {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.sw-voted__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.sw-voted__list li {
+  opacity: 0.3;
+  filter: grayscale(1);
+  transition: opacity 0.2s, filter 0.2s;
+}
+.sw-voted__list li.is-done {
+  opacity: 1;
+  filter: none;
+}
+
+.sw-tally {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+.sw-tally li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sw-tally__name {
+  font-family: var(--font-fun);
+  font-weight: 800;
+}
+.sw-tally__from {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.sw-tally__count {
+  font-family: var(--font-fun);
+  font-weight: 900;
+  color: var(--game-color);
+  white-space: nowrap;
+}
+
+/* ---- Reveal ---- */
+.sw-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-top: 10px;
+  text-align: center;
+}
+.sw-reveal__avatar {
+  position: relative;
+  display: inline-block;
+}
+.sw-reveal__sticker {
+  position: absolute;
+  right: -40px;
+  bottom: -6px;
+}
+.sw-reveal__sticker .sticker {
+  font-size: 0.9rem;
+}
+
+.sw-guess {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  text-align: center;
+}
+.sw-guess__title {
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: 1.4rem;
+}
+.sw-guess__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sw-guess__input {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--surface-3);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-align: center;
+}
+.sw-guess__input:focus {
+  outline: none;
+  border-color: var(--game-color);
+}
+.sw-guess-result {
+  align-self: center;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: 1.3rem;
+  text-align: center;
+}
+.sw-guess-result.is-right {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+/* ---- Game over ---- */
+.sw-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding-top: 6px;
+}
+.sw-banner__icon {
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  border-radius: 34px;
+  background: var(--banner-color, var(--game-color));
+  color: var(--ink);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--banner-color, var(--game-color)) 45%, #000);
+}
+.sw-banner--civilians,
+.sw-roles--civilians {
+  --banner-color: #3dcb7a;
+}
+.sw-banner--infiltrators,
+.sw-roles--infiltrators {
+  --banner-color: var(--game-color);
+}
+.sw-banner--mrwhite,
+.sw-roles--mrwhite {
+  --banner-color: #ffffff;
+}
+
+.sw-words {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sw-words div {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  text-align: center;
+}
+.sw-words dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sw-words dd {
+  margin: 6px 0 0;
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+
+.sw-roles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sw-roles li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 2px solid transparent;
+}
+.sw-roles li.is-winner {
+  border-color: var(--banner-color, var(--surface-3));
+}
+.sw-roles__name {
+  font-family: var(--font-fun);
+  font-weight: 800;
+}
+.sw-roles__word {
+  flex: 1;
+  text-align: right;
+  color: var(--muted);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.sw-dim {
+  display: inline-flex;
+  filter: grayscale(1);
+  opacity: 0.45;
+}
