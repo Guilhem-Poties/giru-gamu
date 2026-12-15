@@ -46,8 +46,9 @@ don't know it. Code: `src/games/sus-word/` (rules in `logic.ts`, word pairs in
 - **Each round**: everyone says one word about theirs, in the order shown, then
   someone is voted out and their role is revealed.
 - **Voting, one phone**: the group talks it over and taps who's out.
-- **Voting, room**: every living player votes on their own phone. A tie means a
-  new vote between the tied players only, until one player has the most votes.
+- **Voting, room**: every living player votes on their own phone. A tie means
+  everyone votes again, for anyone still in the game, until one player has the
+  most votes.
   The host can count early if someone's phone dropped.
 - **Winning**: citizens win when every imposter and Mister White is out.
   Imposters and Mister White win if they last until one citizen is left, or

@@ -12,8 +12,8 @@
  *   Imposters don't know what they are, so they can't team up: this is why
  *   it's "one citizen left" and not "as many citizens as infiltrators".
  *
- * Room voting: every living player votes. A tie means a new vote between the
- * tied players only, as many times as it takes.
+ * Room voting: every living player votes. A tie means everyone votes again,
+ * for anyone still in the game, as many times as it takes.
  */
 import type { AvatarSpec, GamePlayer, Localized, OptionValues } from '../types';
 import { drawPair } from './words';
@@ -43,7 +43,7 @@ export interface GameState {
   dealIndex: number;
   /** voter id -> target id, for the vote in progress. */
   votes: Record<string, string>;
-  /** Who can be voted for: everyone alive, or only the tied players after a tie. */
+  /** Who can be voted for: everyone still in the game. */
   candidates: string[];
   /** 0 for the round's first vote, then 1, 2... after each tie. */
   revote: number;
@@ -209,7 +209,7 @@ function eliminate(state: GameState, target: string, counted: Record<string, str
   };
 }
 
-/** Counts the votes cast so far: one leader is out, a tie starts a new vote between the tied players. */
+/** Counts the votes cast so far: one leader is out, a tie means everyone votes again. */
 function countVotes(state: GameState): GameState {
   const counts = tally(state.votes);
   if (counts.size === 0) return state;
@@ -218,7 +218,6 @@ function countVotes(state: GameState): GameState {
   if (leaders.length === 1) return eliminate(state, leaders[0], state.votes);
   return {
     ...state,
-    candidates: state.candidates.filter((id) => leaders.includes(id)),
     revote: state.revote + 1,
     lastVotes: state.votes,
     votes: {},
