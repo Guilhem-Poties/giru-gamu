@@ -1,0 +1,186 @@
+import type { Lang } from '../types';
+
+const en = {
+  round: 'Round {n}',
+  imposters: '{n} imposter',
+  impostersMany: '{n} imposters',
+  mrWhite: 'Mister White',
+  mrWhiteMany: '{n} Mister Whites',
+  quit: 'End the game',
+  quitConfirm: 'End the game and go back to the lobby?',
+  cancel: 'Cancel',
+  you: 'You',
+
+  // Pass the phone
+  passTo: 'Pass the phone to',
+  imReady: "I'm {name}, show me",
+  tapToSee: 'Tap to see your word',
+  tapToHide: 'Tap to hide',
+  yourWord: 'Your word',
+  youAreMrWhite: "You're Mister White",
+  mrWhiteHint: 'No word for you. Listen, blend in, and guess the word if they catch you.',
+  wordHint: "Don't show anyone. Someone might have a slightly different word...",
+  hidePass: 'Hide it and pass',
+  lastOne: 'Hide it, everyone has seen',
+  forgot: 'Forgot your word?',
+  whoAreYou: 'Who are you?',
+  close: 'Close',
+
+  // Clues
+  cluesTitle: 'One word each',
+  cluesSub: "Say one word about yours, out loud, in this order. Don't give it away!",
+  startVote: 'Time to vote',
+  waitVote: 'Waiting for {name} to start the vote...',
+  spectating: "You're watching this game.",
+  youreOut: "You're out. Keep your lips sealed!",
+
+  // Vote
+  voteTitle: "Who's the imposter?",
+  voteSub: 'Vote for one player. You can change your mind until everyone has voted.',
+  tieTitle: 'Tie! Vote again',
+  tieSub: 'Everyone votes again. Talk it over and break the tie.',
+  localVoteTitle: "Who's out?",
+  localVoteSub: 'Talk it over, then tap the player the group votes out.',
+  eliminateConfirm: 'Vote {name} out?',
+  eliminate: 'Vote out',
+  voted: '{n}/{total} voted',
+  countNow: 'Count the votes now',
+  youVoted: 'Vote sent. Waiting for the others...',
+  noSelfVote: "You can't vote for yourself.",
+  lastVote: 'Last vote',
+
+  // Reveal
+  wasCivilian: '{name} was a citizen',
+  wasImposter: '{name} was an imposter!',
+  wasMrWhite: '{name} was Mister White!',
+  votes: '{n} votes',
+  vote1: '1 vote',
+  guessTitle: 'One last chance',
+  guessSub: 'Guess the citizens’ word to win the game.',
+  guessLocal: 'Hand the phone to {name}: guess the citizens’ word to win.',
+  guessPlaceholder: 'The word is...',
+  guessSend: 'Guess',
+  guessWaiting: '{name} is guessing the word...',
+  skipGuess: 'Skip the guess',
+  guessRight: '"{word}" is right!',
+  guessWrong: '"{word}" is wrong.',
+  guessSkipped: 'No guess.',
+  nextRound: 'Next round',
+  seeResults: 'See who won',
+  waitNext: 'Waiting for {name}...',
+
+  // Over
+  winCivilians: 'The citizens win!',
+  winInfiltrators: 'The imposters win!',
+  winMrWhite: 'Mister White wins!',
+  winCiviliansSub: 'Every infiltrator has been caught.',
+  winInfiltratorsSub: 'They lasted until only one citizen was left.',
+  winMrWhiteSub: 'Guessed the word on the way out.',
+  civilianWord: "Citizens' word",
+  imposterWord: "Imposters' word",
+  civilian: 'Citizen',
+  imposter: 'Imposter',
+  mrwhite: 'Mister White',
+  out: 'Out',
+  playAgain: 'Play again',
+  backToLobby: 'Back to lobby',
+  waitHost: 'Waiting for the host...',
+  connecting: 'Getting the game from the host...',
+};
+
+export type StringKey = keyof typeof en;
+
+const fr: Record<StringKey, string> = {
+  round: 'Manche {n}',
+  imposters: '{n} imposteur',
+  impostersMany: '{n} imposteurs',
+  mrWhite: 'Mister White',
+  mrWhiteMany: '{n} Mister White',
+  quit: 'Arrêter la partie',
+  quitConfirm: 'Arrêter la partie et revenir au salon ?',
+  cancel: 'Annuler',
+  you: 'Toi',
+
+  passTo: 'Passe le téléphone à',
+  imReady: "C'est moi, {name}",
+  tapToSee: 'Touche pour voir ton mot',
+  tapToHide: 'Touche pour cacher',
+  yourWord: 'Ton mot',
+  youAreMrWhite: 'Tu es Mister White',
+  mrWhiteHint: "Pas de mot pour toi. Écoute, fonds-toi dans la masse, et devine le mot si on t'attrape.",
+  wordHint: 'Ne le montre à personne. Quelqu’un a peut-être un mot un peu différent...',
+  hidePass: 'Cache et passe',
+  lastOne: 'Cache, tout le monde a vu',
+  forgot: 'Oublié ton mot ?',
+  whoAreYou: 'Qui es-tu ?',
+  close: 'Fermer',
+
+  cluesTitle: 'Un mot chacun',
+  cluesSub: 'Dites un mot sur le vôtre, à voix haute, dans cet ordre. Sans le trahir !',
+  startVote: 'Passer au vote',
+  waitVote: '{name} va lancer le vote...',
+  spectating: 'Tu regardes cette partie.',
+  youreOut: 'Tu es éliminé. Bouche cousue !',
+
+  voteTitle: "Qui est l'imposteur ?",
+  voteSub: "Vote pour un joueur. Tu peux changer d'avis tant que tout le monde n'a pas voté.",
+  tieTitle: 'Égalité ! On revote',
+  tieSub: 'Tout le monde revote. Discutez pour départager.',
+  localVoteTitle: 'Qui sort ?',
+  localVoteSub: 'Discutez, puis touchez le joueur que le groupe élimine.',
+  eliminateConfirm: 'Éliminer {name} ?',
+  eliminate: 'Éliminer',
+  voted: '{n}/{total} ont voté',
+  countNow: 'Compter les votes maintenant',
+  youVoted: 'Vote envoyé. On attend les autres...',
+  noSelfVote: 'Tu ne peux pas voter pour toi.',
+  lastVote: 'Dernier vote',
+
+  wasCivilian: '{name} était citoyen',
+  wasImposter: '{name} était imposteur !',
+  wasMrWhite: '{name} était Mister White !',
+  votes: '{n} votes',
+  vote1: '1 vote',
+  guessTitle: 'Une dernière chance',
+  guessSub: 'Devine le mot des citoyens pour gagner la partie.',
+  guessLocal: 'Passe le téléphone à {name} : devine le mot des citoyens pour gagner.',
+  guessPlaceholder: 'Le mot est...',
+  guessSend: 'Deviner',
+  guessWaiting: '{name} cherche le mot...',
+  skipGuess: 'Passer',
+  guessRight: '« {word} », c’est ça !',
+  guessWrong: '« {word} », raté.',
+  guessSkipped: 'Pas de réponse.',
+  nextRound: 'Manche suivante',
+  seeResults: 'Voir qui a gagné',
+  waitNext: 'On attend {name}...',
+
+  winCivilians: 'Les citoyens gagnent !',
+  winInfiltrators: 'Les imposteurs gagnent !',
+  winMrWhite: 'Mister White gagne !',
+  winCiviliansSub: 'Tous les infiltrés ont été démasqués.',
+  winInfiltratorsSub: 'Ils ont tenu jusqu’à ce qu’il ne reste qu’un citoyen.',
+  winMrWhiteSub: 'Le mot trouvé juste avant de sortir.',
+  civilianWord: 'Mot des citoyens',
+  imposterWord: 'Mot des imposteurs',
+  civilian: 'Citoyen',
+  imposter: 'Imposteur',
+  mrwhite: 'Mister White',
+  out: 'Éliminé',
+  playAgain: 'Rejouer',
+  backToLobby: 'Retour au salon',
+  waitHost: "On attend l'hôte...",
+  connecting: "Récupération de la partie auprès de l'hôte...",
+};
+
+const dict: Record<Lang, Record<StringKey, string>> = { en, fr };
+
+export type Tr = (key: StringKey, vars?: Record<string, string | number>) => string;
+
+export function makeTr(lang: Lang): Tr {
+  return (key, vars) => {
+    let s = dict[lang][key] ?? en[key];
+    if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
+    return s;
+  };
+}

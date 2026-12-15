@@ -1,8 +1,8 @@
 # Giru Gamu · ギール ゲーム
 
-A vault of games for bored people, built for phones. This repo has the central
-part only: the intro, menus, lobbies and game picker. Every game is still a
-"coming soon" placeholder.
+A vault of games for bored people, built for phones: the intro, menus, lobbies
+and game picker, plus the games themselves. The first real game is **Sus Word**
+(see below); the others are still "coming soon" placeholders.
 
 ## Run it
 
@@ -31,8 +31,30 @@ sub-folder, with no rewrite rules.
    - **One phone** (`#/party/local`): "Who's playing?" with stacked name inputs.
    - **Solo** (`#/solo`): straight to the game picker.
    - Below that: a row of game cards, then the selected game's options, then Start.
-5. **Start** opens the game. For now that is the "coming soon" screen, which
-   shows the players and options that were chosen.
+5. **Start** opens the game. Games that aren't built yet show the "coming soon"
+   screen, with the players and options that were chosen.
+
+## Sus Word (the imposter game)
+
+Everyone gets a secret word, but the imposter's is slightly different, and they
+don't know it. Code: `src/games/sus-word/` (rules in `logic.ts`, word pairs in
+`words.ts`, EN/FR text in `strings.ts`).
+
+- **Options**: imposters (0–3), Mister White (0–2: gets no word and knows it;
+  if voted out, one guess at the citizens' word to win), word theme. Citizens
+  must start as the majority, so the numbers are lowered for small groups.
+- **Each round**: everyone says one word about theirs, in the order shown, then
+  someone is voted out and their role is revealed.
+- **Voting, one phone**: the group talks it over and taps who's out.
+- **Voting, room**: every living player votes on their own phone. A tie means
+  everyone votes again, for anyone still in the game, until one player has the
+  most votes.
+  The host can count early if someone's phone dropped.
+- **Winning**: citizens win when every imposter and Mister White is out.
+  Imposters and Mister White win if they last until one citizen is left, or
+  when Mister White guesses the word.
+- In a room each phone only receives what its player may see, and shows the
+  words in its own language.
 
 ## Multiplayer (PeerJS / WebRTC)
 
@@ -84,6 +106,7 @@ See [`src/games/README.md`](src/games/README.md). In short, placeholders live in
 ```
 src/
   games/       catalog.ts (placeholder data) · registry.ts · types.ts · ComingSoon.tsx
+    sus-word/  index.tsx (module + room wiring) · Board.tsx (screens) · logic.ts · words.ts · strings.ts
   net/         protocol.ts · host.ts (RoomHost) · guest.ts (RoomGuest)
   screens/     Intro · Home · ModeSelect · HostLobby · Join · LocalLobby · SoloLobby · GameStage
   components/  ui · TiltCard · Brand · Avatar · GamePicker · OptionsEditor · RoomCodeCard · ProfileForm · StartBar · Shapes
