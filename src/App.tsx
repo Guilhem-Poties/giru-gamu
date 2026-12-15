@@ -10,6 +10,8 @@ import { SoloLobby } from './screens/SoloLobby';
 // Room screens pull in PeerJS and the QR encoder: load them only when needed.
 const HostLobby = lazy(() => import('./screens/HostLobby').then((m) => ({ default: m.HostLobby })));
 const Join = lazy(() => import('./screens/Join').then((m) => ({ default: m.Join })));
+// Component sheet for design work, dev server only (dropped from the build).
+const Showcase = import.meta.env.DEV ? lazy(() => import('./design/Showcase').then((m) => ({ default: m.Showcase }))) : null;
 
 export function App() {
   const { path, segments } = useRoute();
@@ -30,6 +32,8 @@ export function App() {
     else screen = <ModeSelect category={first} />;
   } else if (first === 'solo') {
     screen = <SoloLobby />;
+  } else if (first === 'design' && Showcase) {
+    screen = <Showcase />;
   } else if (first === 'join') {
     screen = <Join initialCode={second} />;
   } else {

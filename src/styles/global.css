@@ -1559,3 +1559,64 @@ p {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---- Component sheet (#/design, dev only) ---- */
+.showcase {
+  max-width: 1100px;
+  gap: 40px;
+}
+.showcase__group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 24px;
+  border-top: 2px solid var(--surface);
+}
+.showcase__title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.showcase__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.showcase__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.showcase__narrow {
+  width: 100%;
+  max-width: 420px;
+}
+.showcase__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.showcase__swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.showcase__swatch span {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  border: 2px solid var(--surface-3);
+}
+.showcase__sheet {
+  position: static;
+  max-width: 420px;
+}
+.showcase .start-bar {
+  position: static;
+}

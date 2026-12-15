@@ -91,6 +91,12 @@ src/
   styles/      global.css (design tokens + all styles)
 ```
 
+## Figma export
+
+`design/figma-export/` holds every screen and a component sheet as static HTML,
+ready to import into Figma with the html.to.design plugin. See its README.
+`npm run export:figma` regenerates it; the component sheet is at `#/design` in dev.
+
 ## Design notes
 
 - Colors are sampled from the Figma home frame: background `#111111`, cards
