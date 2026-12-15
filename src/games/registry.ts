@@ -1,4 +1,5 @@
 import { placeholderGames } from './catalog';
+import susWord from './sus-word';
 import type { Category, GameDefinition, OptionValues, PlayMode } from './types';
 
 /**
@@ -8,7 +9,7 @@ import type { Category, GameDefinition, OptionValues, PlayMode } from './types';
  *   import mimeTime from './mime-time';
  *   const modules: GameDefinition[] = [mimeTime];
  */
-const modules: GameDefinition[] = [];
+const modules: GameDefinition[] = [susWord];
 
 const byId = new Map<string, GameDefinition>(placeholderGames.map((g) => [g.id, g]));
 for (const m of modules) byId.set(m.id, m);
