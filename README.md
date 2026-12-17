@@ -1,8 +1,9 @@
 # Giru Gamu · ギール ゲーム
 
 A vault of games for bored people, built for phones: the intro, menus, lobbies
-and game picker, plus the games themselves. The first real game is **Sus Word**
-(see below); the others are still "coming soon" placeholders.
+and game picker, plus the games themselves. The real games so far are **Sus Word**
+and **Never Have I Ever** (see below); the others are still "coming soon"
+placeholders.
 
 ## Run it
 
@@ -56,6 +57,22 @@ don't know it. Code: `src/games/sus-word/` (rules in `logic.ts`, word pairs in
 - In a room each phone only receives what its player may see, and shows the
   words in its own language.
 
+## Never Have I Ever
+
+Code: `src/games/never-have-i-ever/` (rules in `logic.ts`, cards in
+`statements.ts`, EN/FR text in `strings.ts`).
+
+- **Options**: spice level (Mild, Spicy, Extra 18+; each has its own deck of
+  about 35 cards) and fingers each (3–10, default 5).
+- A card reads "Never have I ever...". Everyone who has done it loses a finger;
+  at zero you're out. The last player with fingers wins (or the most fingers
+  when the deck runs out; ties share the win).
+- **One phone**: tap everyone who has done it, then reveal.
+- **Room**: every player still in answers "I have" or "Never" on their own
+  phone. Nobody sees the answers until everyone has answered (or the host
+  reveals early). The host can skip a card.
+- "Play again" puts the cards you've already seen at the bottom of the deck.
+
 ## Multiplayer (PeerJS / WebRTC)
 
 The host's device is the server; there is no backend.
@@ -107,6 +124,7 @@ See [`src/games/README.md`](src/games/README.md). In short, placeholders live in
 src/
   games/       catalog.ts (placeholder data) · registry.ts · types.ts · ComingSoon.tsx
     sus-word/  index.tsx (module + room wiring) · Board.tsx (screens) · logic.ts · words.ts · strings.ts
+    never-have-i-ever/  same layout, with statements.ts for the cards
   net/         protocol.ts · host.ts (RoomHost) · guest.ts (RoomGuest)
   screens/     Intro · Home · ModeSelect · HostLobby · Join · LocalLobby · SoloLobby · GameStage
   components/  ui · TiltCard · Brand · Avatar · GamePicker · OptionsEditor · RoomCodeCard · ProfileForm · StartBar · Shapes

@@ -1,4 +1,5 @@
 import { placeholderGames } from './catalog';
+import neverHaveIEver from './never-have-i-ever';
 import susWord from './sus-word';
 import type { Category, GameDefinition, OptionValues, PlayMode } from './types';
 
@@ -9,7 +10,7 @@ import type { Category, GameDefinition, OptionValues, PlayMode } from './types';
  *   import mimeTime from './mime-time';
  *   const modules: GameDefinition[] = [mimeTime];
  */
-const modules: GameDefinition[] = [susWord];
+const modules: GameDefinition[] = [susWord, neverHaveIEver];
 
 const byId = new Map<string, GameDefinition>(placeholderGames.map((g) => [g.id, g]));
 for (const m of modules) byId.set(m.id, m);

@@ -1,0 +1,346 @@
+/* Never Have I Ever. Uses the vault's tokens (global.css). */
+
+.nh {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nh .topbar {
+  align-self: stretch;
+}
+.nh--loading {
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+.nh-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nh-chip {
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--game-color);
+  white-space: nowrap;
+}
+.nh-spice {
+  align-self: center;
+  font-size: 0.8rem;
+}
+
+.nh-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+.nh-hint,
+.nh-progress {
+  text-align: center;
+  font-family: var(--font-fun);
+  font-weight: 800;
+  color: var(--muted);
+}
+.nh-note {
+  text-align: center;
+  font-family: var(--font-fun);
+  font-weight: 700;
+  color: var(--spice-color);
+}
+.nh-waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  font-family: var(--font-fun);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-align: center;
+}
+.nh-footer {
+  margin-top: auto;
+}
+.nh-footer__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---- The card ---- */
+.nh-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 200px;
+  justify-content: center;
+  padding: 26px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--game-color);
+  color: var(--ink);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--game-color) 45%, #000);
+  border-top: 10px solid var(--spice-color);
+}
+.nh-card__lead {
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.nh-card__text {
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: clamp(1.7rem, 7.5vw, 2.4rem);
+  line-height: 1.1;
+}
+.nh-card--compact {
+  min-height: 0;
+  padding: 16px 18px;
+  gap: 4px;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--game-color) 45%, #000);
+}
+.nh-card--compact .nh-card__text {
+  font-size: 1.25rem;
+}
+
+/* ---- I have / Never ---- */
+.nh-answer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.nh-answer__btn {
+  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 3px solid transparent;
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: var(--text);
+  transition: background 0.12s, color 0.12s;
+}
+.nh-answer__btn.is-on {
+  background: var(--text);
+  color: var(--ink);
+}
+.nh-answer__btn--have.is-on {
+  background: var(--spice-color);
+}
+
+.nh-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.nh-status__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.nh-status__list li {
+  opacity: 0.3;
+  filter: grayscale(1);
+  transition: opacity 0.2s, filter 0.2s;
+}
+.nh-status__list li.is-done {
+  opacity: 1;
+  filter: none;
+}
+
+/* ---- Players ---- */
+.nh-seats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 10px 6px;
+}
+.nh-seat {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border-radius: var(--radius-md);
+  border: 3px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+}
+.nh-seat:disabled {
+  cursor: default;
+}
+.nh-seat:not(:disabled):hover {
+  background: var(--surface-2);
+}
+.nh-seat.is-selected {
+  background: var(--surface);
+  border-color: var(--spice-color);
+}
+.nh-seat.is-out .nh-seat__avatar,
+.nh-seat.is-out .nh-seat__name {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+.nh-seat__avatar {
+  position: relative;
+  display: inline-block;
+}
+.nh-seat__badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  background: var(--spice-color);
+  color: var(--ink);
+}
+.nh-seat__badge--check {
+  background: var(--game-color);
+}
+.nh-seat__name,
+.nh-ranking__name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.nh-seat__name em,
+.nh-ranking__name em {
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.nh-fingers {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  max-width: 80px;
+}
+.nh-fingers i {
+  width: 6px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--surface-3);
+}
+.nh-fingers i.is-on {
+  background: var(--game-color);
+}
+
+/* ---- Reveal ---- */
+.nh-guilty {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 18px;
+}
+.nh-guilty li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.nh-guilty__avatar {
+  position: relative;
+  display: inline-block;
+}
+.nh-guilty__minus {
+  position: absolute;
+  top: -6px;
+  right: -14px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--spice-color);
+  color: var(--ink);
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: 0.95rem;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.35);
+}
+.nh-guilty__name {
+  font-family: var(--font-fun);
+  font-weight: 800;
+}
+
+/* ---- Game over ---- */
+.nh-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding-top: 6px;
+}
+.nh-banner__icon {
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  border-radius: 34px;
+  background: var(--game-color);
+  color: var(--ink);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--game-color) 45%, #000);
+}
+.nh-ranking {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nh-ranking li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 2px solid transparent;
+}
+.nh-ranking li.is-winner {
+  border-color: var(--game-color);
+}
+.nh-ranking__name {
+  flex: 1;
+  align-items: flex-start;
+}
+.nh-ranking .nh-fingers {
+  max-width: none;
+  justify-content: flex-end;
+}
