@@ -1,8 +1,9 @@
 # Giru Gamu · ギール ゲーム
 
 A vault of games for bored people, built for phones: the intro, menus, lobbies
-and game picker, plus the games themselves. The first real game is **Sus Word**
-(see below); the others are still "coming soon" placeholders.
+and game picker, plus the games themselves. The real games so far are
+**Sus Word** and **Le Barbu** (see below); the others are still "coming soon"
+placeholders.
 
 ## Run it
 
@@ -56,6 +57,32 @@ don't know it. Code: `src/games/sus-word/` (rules in `logic.ts`, word pairs in
 - In a room each phone only receives what its player may see, and shows the
   words in its own language.
 
+## Le Barbu (card game, 3–4 players)
+
+Six rounds with 32 cards (three players: without the black sevens). Code:
+`src/games/barbu/` (rules in `logic.ts`, EN/FR text in `strings.ts`).
+
+| Round | Points |
+| --- | --- |
+| Tricks | −5 per trick |
+| Hearts | −5 per heart |
+| Queens | −10 per queen |
+| Black Jacks | −20 per black jack |
+| King of Hearts | −40 |
+| Réussite | +80 for the first player out of cards, +40 for the second |
+
+- **Rounds 1–5**: follow the suit led if you can; its highest card takes the
+  trick, no trumps. In Hearts and King of Hearts, nobody may lead a heart in the
+  first two tricks unless they hold nothing else. A round stops early once
+  there's nothing left to avoid.
+- **Réussite**: the starter announces a rank, which opens every suit; suits then
+  grow up and down. If you can play you must, otherwise you're skipped. An ace
+  plays again.
+- **Option**: 6, 12, 18 or 24 rounds, always whole sets of six.
+- **One phone**: hands are hidden behind a "pass the phone" screen.
+- **Room**: each phone only receives its own hand. If a player drops, the host
+  can play their turns for them until they're back.
+
 ## Multiplayer (PeerJS / WebRTC)
 
 The host's device is the server; there is no backend.
@@ -107,10 +134,11 @@ See [`src/games/README.md`](src/games/README.md). In short, placeholders live in
 src/
   games/       catalog.ts (placeholder data) · registry.ts · types.ts · ComingSoon.tsx
     sus-word/  index.tsx (module + room wiring) · Board.tsx (screens) · logic.ts · words.ts · strings.ts
+    barbu/     index.tsx (module + room wiring) · Board.tsx (screens) · Cards.tsx · logic.ts · strings.ts
   net/         protocol.ts · host.ts (RoomHost) · guest.ts (RoomGuest)
   screens/     Intro · Home · ModeSelect · HostLobby · Join · LocalLobby · SoloLobby · GameStage
   components/  ui · TiltCard · Brand · Avatar · GamePicker · OptionsEditor · RoomCodeCard · ProfileForm · StartBar · Shapes
-  lib/         i18n (EN/FR strings) · router (hash) · palette · avatars · storage · wakeLock
+  lib/         i18n (EN/FR strings) · router (hash) · palette · avatars · random · storage · wakeLock
   styles/      global.css (design tokens + all styles)
 ```
 

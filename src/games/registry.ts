@@ -1,17 +1,22 @@
 import { placeholderGames } from './catalog';
+import barbu from './barbu';
 import susWord from './sus-word';
 import type { Category, GameDefinition, OptionValues, PlayMode } from './types';
 
 /**
  * Real game modules go here. A module with the same `id` as a placeholder
- * replaces it in place (same spot in the list); a new id is appended.
+ * replaces it in place (same spot in the list); a new id goes before the
+ * placeholders.
  *
  *   import mimeTime from './mime-time';
  *   const modules: GameDefinition[] = [mimeTime];
  */
-const modules: GameDefinition[] = [susWord];
+const modules: GameDefinition[] = [susWord, barbu];
 
-const byId = new Map<string, GameDefinition>(placeholderGames.map((g) => [g.id, g]));
+const isPlaceholder = (m: GameDefinition) => placeholderGames.some((g) => g.id === m.id);
+const byId = new Map<string, GameDefinition>(
+  [...modules.filter((m) => !isPlaceholder(m)), ...placeholderGames].map((g) => [g.id, g]),
+);
 for (const m of modules) byId.set(m.id, m);
 
 export const GAMES: GameDefinition[] = [...byId.values()];
