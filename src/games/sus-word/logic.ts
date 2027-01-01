@@ -16,6 +16,7 @@
  * for anyone still in the game, as many times as it takes.
  */
 import type { AvatarSpec, GamePlayer, Localized, OptionValues } from '../types';
+import { random, shuffle } from '../../lib/random';
 import { drawPair } from './words';
 
 export type Role = 'civilian' | 'imposter' | 'mrwhite';
@@ -64,23 +65,6 @@ export type Action =
   | { k: 'guess'; text: string }
   | { k: 'skipGuess' }
   | { k: 'next' };
-
-/* ------------------------------------------------------------------------- */
-/* Randomness                                                                 */
-/* ------------------------------------------------------------------------- */
-
-export function random(): number {
-  return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
-}
-
-export function shuffle<T>(items: T[]): T[] {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 /* ------------------------------------------------------------------------- */
 /* Setup                                                                      */

@@ -1,0 +1,362 @@
+/* Le Barbu. Uses the vault's tokens (global.css); --game-color is the game's orange. */
+
+.bb {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.bb .topbar {
+  align-self: stretch;
+}
+.bb--loading {
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+.bb-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bb-round {
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--game-color);
+  white-space: nowrap;
+}
+.bb-contract {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+}
+.bb-contract b {
+  margin-right: 6px;
+  font-family: var(--font-fun);
+  font-weight: 900;
+  color: var(--text);
+}
+.bb-note {
+  text-align: center;
+  font-family: var(--font-fun);
+  font-weight: 700;
+  color: var(--game-color);
+}
+.bb-status {
+  text-align: center;
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+.bb-status.is-mine {
+  color: var(--accent);
+}
+.bb-waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  font-family: var(--font-fun);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.bb-footer {
+  margin-top: auto;
+}
+.bb-footer:empty {
+  display: none;
+}
+.bb-footer__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bb .is-bad {
+  color: #ff7b7b;
+}
+.bb .is-good {
+  color: #3dcb7a;
+}
+
+/* ---- Cards ---- */
+.bb-card {
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 0 #9a9a9a;
+}
+.bb-card.is-red,
+.bb-red {
+  color: #d81f2a;
+}
+.bb-card__rank {
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* ---- Players ---- */
+.bb-players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.bb-players li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  background: var(--surface-2);
+}
+.bb-players li.is-turn {
+  border-color: var(--accent);
+}
+.bb-players__name,
+.bb-trick__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.bb-players__cards {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.bb-players b {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-fun);
+  font-size: 0.8rem;
+}
+
+/* ---- Trick ---- */
+.bb-trick {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bb-trick ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.bb-trick li {
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.bb-trick__card {
+  width: 100%;
+  border-radius: 12px;
+}
+.bb-trick__empty {
+  aspect-ratio: 5 / 7;
+  border: 2px dashed var(--line);
+}
+.bb-trick__empty.is-turn {
+  border-color: var(--accent);
+}
+.bb-trick .is-leading .bb-card {
+  outline: 3px solid var(--game-color);
+  outline-offset: 2px;
+}
+.bb-trick .is-leading .bb-trick__name {
+  color: var(--game-color);
+}
+
+/* ---- Hand ---- */
+.bb-hand {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 8px;
+}
+.bb-hand li {
+  width: calc((100% - 32px) / 5);
+  max-width: 76px;
+}
+.bb-hand__card {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  transition: transform 0.12s ease-out;
+}
+.bb-hand__card.is-selected {
+  transform: translateY(-8px);
+}
+.bb-hand__card.is-selected .bb-card {
+  outline: 4px solid var(--accent);
+}
+.bb-hand__card.is-off .bb-card {
+  background: #6f6f6f;
+  box-shadow: 0 4px 0 #444;
+}
+.bb-hand__card.is-off .bb-card.is-red,
+.bb-hand__card.is-off .bb-red {
+  color: #6b0d13;
+}
+
+/* ---- Réussite ---- */
+.bb-ranks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.bb-ranks button {
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: 1.25rem;
+}
+.bb-ranks button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--ink);
+}
+.bb-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bb-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+.bb-cell {
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: var(--surface-2);
+  color: #6a6a6a;
+  font-family: var(--font-fun);
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1;
+}
+.bb-cell:not(.is-down) svg {
+  color: inherit;
+}
+.bb-cell.is-next {
+  border: 2px dashed var(--game-color);
+  color: var(--text);
+}
+.bb-cell.is-down {
+  background: #fff;
+  color: var(--ink);
+}
+.bb-row.is-red .bb-cell.is-down {
+  color: #d81f2a;
+}
+.bb-cell.is-missing {
+  background: none;
+}
+
+/* ---- Intro, pass, scores ---- */
+.bb-intro,
+.bb-pass {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+.bb-intro__rule {
+  max-width: 32ch;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.bb-intro .muted {
+  max-width: 36ch;
+}
+.bb-winners {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.bb-scores {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bb-scores li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  font-family: var(--font-fun);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.bb-scores li > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.bb-scores li > :not(:first-child) {
+  width: 74px;
+  text-align: right;
+}
+.bb-scores .bb-scores__head {
+  padding-block: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.bb-scores__who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
